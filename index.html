@@ -1,0 +1,685 @@
+
+    <!DOCTYPE html>
+    <html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta name="description" content="Madera Noble: carpintería de muebles personalizados, restauración y acabados en madera.">
+        <meta name="author" content="André Tafur">
+
+        <title>Madera Noble | Carpintería Personalizada</title>
+
+        <link rel="stylesheet" href="styles.css">
+        
+    </head>
+    <body>
+
+        <!-- ENCABEZADO -->
+        <header class="encabezado">
+
+            <div class="logo">
+                <h1>MADERA NOBLE</h1>
+                <p>Carpintería de precisión en madera natural</p>
+                <span>Fundado por André Tafur</span>
+            </div>
+
+            <!-- MENÚ DE NAVEGACIÓN -->
+        <button class="menu-toggle" id="menuToggle"
+              aria-label="Abrir menú"
+              aria-expanded="false">
+              ☰
+        </button>
+            <nav class="navegacion" id="navegacion">
+                <a href="#inicio">Inicio</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#galeria">Galería</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#cotizador">Cotizador</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#testimonios">Opiniones</a>
+                <a href="#contacto">Contacto</a>
+
+                <a href="#inicio" class="logo">
+                    <svg class="logo-icon"
+                        viewBox="0 0 100 100"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-label="Logotipo Madera Noble">
+
+                        <circle cx="50" cy="50" r="44"
+                                fill="none"
+                                stroke="#C69A6B"
+                                stroke-width="3"/>
+
+                        <path d="M25 70 V30 L50 57 L75 30 V70"
+                            fill="none"
+                            stroke="#C69A6B"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+
+                        <path d="M37 78 Q50 72 63 78"
+                            fill="none"
+                            stroke="#C69A6B"
+                            stroke-width="2"/>
+                    </svg>
+
+                    <span class="logo-text">
+                        <strong>MADERA</strong>
+                        <span>NOBLE</span>
+                        <small>DISEÑO Y CARPINTERÍA</small>
+                    </span>
+                </a>
+            </nav>
+
+        </header>
+
+        <main>
+
+            <!-- SECCIÓN INICIO -->
+            <section id="inicio" class="inicio">
+
+                <div class="contenido-inicio">
+
+                    <p class="etiqueta">
+                        CARPINTERÍA PERSONALIZADA
+                    </p>
+
+                    <h2>
+                        Muebles personalizados con estilo y elegancia
+                    </h2>
+
+                    <p>
+                        Creamos muebles únicos con diseños modernos,
+                        materiales de calidad y acabados que transforman
+                        tus espacios.
+                    </p>
+
+                    <a href="#contacto" class="boton">
+                        Solicitar cotización
+                    </a>
+
+                </div>
+
+                <div class="imagen-inicio">
+                    <img
+                        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000"
+                        alt="Interior elegante con muebles de madera">
+                </div>
+
+            </section>
+
+            <!-- SECCIÓN SERVICIOS -->
+            <section id="servicios" class="servicios">
+
+                <div class="titulo-seccion">
+                    <p>NUESTROS SERVICIOS</p>
+                    <h2>Calidad en cada detalle</h2>
+                </div>
+
+                <div class="contenedor-servicios">
+
+                    <article class="tarjeta">
+                        <h3>Muebles personalizados</h3>
+                        <p>
+                            Diseñamos y fabricamos muebles adaptados
+                            a tus espacios y necesidades.
+                        </p>
+                    </article>
+
+                    <article class="tarjeta">
+                        <h3>Restauración y acabados</h3>
+                        <p>
+                            Renovamos muebles y cuidamos cada detalle
+                            para darles una nueva vida.
+                        </p>
+                    </article>
+
+                    <article class="tarjeta">
+                        <h3>Asesoría en materiales</h3>
+                        <p>
+                            Te orientamos para elegir materiales,
+                            diseños y acabados adecuados.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- SECCIÓN GALERÍA -->
+            <section id="galeria" class="galeria">
+
+                <div class="titulo-seccion">
+                    <p>NUESTROS TRABAJOS</p>
+                    <h2>Diseños que inspiran</h2>
+                </div>
+
+                <div class="contenedor-galeria">
+
+                    <div class="imagen-galeria">
+                        <img
+                            src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800"
+                            alt="Mesa de madera">
+                        <h3>Diseño natural</h3>
+                    </div>
+
+                    <div class="imagen-galeria">
+                        <img
+                            src="https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=800"
+                            alt="Muebles de madera para interiores">
+                        <h3>Muebles modernos</h3>
+                    </div>
+
+                    <div class="imagen-galeria">
+                        <img
+                            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800"
+                            alt="Sala con diseño elegante">
+                        <h3>Espacios elegantes</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CATÁLOGO DE PRODUCTOS -->
+            <section id="catalogo" class="catalogo">
+
+                <div class="titulo-seccion">
+                    <p>NUESTRO CATÁLOGO</p>
+                    <h2>Muebles hechos para ti</h2>
+                    <span>
+                        Diseños únicos, calidad y elegancia en cada detalle.
+                    </span>
+                </div>
+
+                <div class="contenedor-productos">
+
+                    <!-- PRODUCTO 1 -->
+                    <article class="producto">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800"
+                            alt="Mesa de madera personalizada">
+
+                        <div class="contenido-producto">
+                            <h3>Mesas de madera</h3>
+
+                            <p>
+                                Mesas personalizadas para comedores,
+                                salas y espacios modernos.
+                            </p>
+
+                            <a
+                                href="https://wa.me/51968408577?text=Hola,%20quisiera%20cotizar%20una%20mesa%20de%20madera."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="boton">
+                                Solicitar cotización
+                            </a>
+                        </div>
+
+                    </article>
+
+                    <!-- PRODUCTO 2 -->
+                    <article class="producto">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800"
+                            alt="Ropero de madera moderno">
+
+                        <div class="contenido-producto">
+                            <h3>Roperos personalizados</h3>
+
+                            <p>
+                                Diseños funcionales y elegantes
+                                adaptados a tus espacios.
+                            </p>
+
+                            <a
+                                href="https://wa.me/51968408577?text=Hola,%20quisiera%20cotizar%20un%20ropero%20personalizado."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="boton">
+                                Solicitar cotización
+                            </a>
+                        </div>
+
+                    </article>
+
+                    <!-- PRODUCTO 3 -->
+                    <article class="producto">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800"
+                            alt="Cama moderna de madera">
+
+                        <div class="contenido-producto">
+                            <h3>Camas de madera</h3>
+
+                            <p>
+                                Camas resistentes con acabados
+                                elegantes y diseños personalizados.
+                            </p>
+
+                            <a
+                                href="https://wa.me/51968408577?text=Hola,%20quisiera%20cotizar%20una%20cama%20de%20madera."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="boton">
+                                Solicitar cotización
+                            </a>
+                        </div>
+
+                    </article>
+
+                    <!-- PRODUCTO 4 -->
+                    <article class="producto">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800"
+                            alt="Escritorio moderno de madera">
+
+                        <div class="contenido-producto">
+                            <h3>Escritorios</h3>
+
+                            <p>
+                                Espacios de trabajo cómodos,
+                                modernos y personalizados.
+                            </p>
+
+                            <a
+                                href="https://wa.me/51968408577?text=Hola,%20quisiera%20cotizar%20un%20escritorio%20de%20madera."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="boton">
+                                Solicitar cotización
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- COTIZADOR PERSONALIZADO -->
+            <section id="cotizador" class="cotizador">
+
+                <div class="titulo-seccion">
+                    <p>DISEÑAMOS CONTIGO</p>
+                    <h2>Solicita tu cotización</h2>
+                    <span>
+                        Cuéntanos cómo imaginas tu próximo mueble.
+                    </span>
+                </div>
+
+                <form id="formularioCotizador"
+                    class="formulario-cotizador">
+
+                    <div class="campo">
+                        <label for="nombreCliente">
+                            Nombre completo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombreCliente"
+                            placeholder="Escribe tu nombre"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipoMueble">
+                            ¿Qué mueble necesitas?
+                        </label>
+
+                        <select id="tipoMueble" required>
+                            <option value="">Selecciona un mueble</option>
+                            <option value="Mesa">Mesa</option>
+                            <option value="Ropero">Ropero</option>
+                            <option value="Cama">Cama</option>
+                            <option value="Escritorio">Escritorio</option>
+                            <option value="Mueble personalizado">
+                                Otro mueble
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="medidas-cotizador">
+
+                        <div class="campo">
+                            <label for="ancho">Ancho (cm)</label>
+                            <input
+                                type="number"
+                                id="ancho"
+                                min="1"
+                                placeholder="Ej. 120"
+                                required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="alto">Alto (cm)</label>
+                            <input
+                                type="number"
+                                id="alto"
+                                min="1"
+                                placeholder="Ej. 80"
+                                required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="profundidad">
+                                Profundidad (cm)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="profundidad"
+                                min="1"
+                                placeholder="Ej. 50"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="campo">
+                        <label for="material">
+                            Tipo de acabado
+                        </label>
+
+                        <select id="material" required>
+                            <option value="">Selecciona un acabado</option>
+                            <option value="Natural">Natural</option>
+                            <option value="Barnizado">Barnizado</option>
+                            <option value="Pintado">Pintado</option>
+                            <option value="Personalizado">Personalizado</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="detalles">
+                            Describe tu proyecto
+                        </label>
+
+                        <textarea
+                            id="detalles"
+                            rows="5"
+                            placeholder="Cuéntanos cómo quieres tu mueble..."
+                            required></textarea>
+                    </div>
+
+                    <button type="submit">
+                        Enviar cotización por WhatsApp
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- CONOCE MADERA NOBLE -->
+            <section id="nosotros" class="nosotros">
+
+                <div class="nosotros-imagen">
+                    <img
+                        src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=1000"
+                        alt="Taller de carpintería y trabajo artesanal en madera">
+                </div>
+
+                <div class="nosotros-contenido">
+
+                    <p class="etiqueta">NUESTRA HISTORIA</p>
+
+                    <h2>
+                        El arte de transformar la madera en elegancia
+                    </h2>
+
+                    <p>
+                        Madera Noble nace de la pasión por crear muebles
+                        únicos, combinando creatividad, dedicación y
+                        el valor de la madera natural.
+                    </p>
+
+                    <p>
+                        Nuestro propósito es transformar las ideas de
+                        nuestros clientes en muebles personalizados,
+                        funcionales y elegantes.
+                    </p>
+
+                    <div class="fundador">
+                        <h3>André Tafur</h3>
+                        <span>Fundador de Madera Noble</span>
+                    </div>
+
+                    <a href="#catalogo" class="boton">
+                        Descubre nuestro catálogo
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- NUESTRA FILOSOFÍA -->
+            <section class="filosofia">
+
+                <div class="titulo-seccion">
+                    <p>NUESTRA ESENCIA</p>
+                    <h2>Lo que nos representa</h2>
+                </div>
+
+                <div class="contenedor-filosofia">
+
+                    <article class="filosofia-card">
+                        <div class="icono-filosofia">✦</div>
+                        <h3>Nuestra misión</h3>
+                        <p>
+                            Crear muebles personalizados que combinen
+                            calidad, funcionalidad y elegancia para
+                            transformar cada espacio.
+                        </p>
+                    </article>
+
+                    <article class="filosofia-card">
+                        <div class="icono-filosofia">◆</div>
+                        <h3>Nuestra visión</h3>
+                        <p>
+                            Convertirnos en una marca reconocida por
+                            nuestros diseños, creatividad y compromiso
+                            con cada proyecto.
+                        </p>
+                    </article>
+
+                    <article class="filosofia-card">
+                        <div class="icono-filosofia">★</div>
+                        <h3>Nuestros valores</h3>
+                        <p>
+                            Responsabilidad, dedicación, creatividad
+                            y atención a cada detalle en nuestros trabajos.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- TESTIMONIOS DE CLIENTES -->
+            <section id="testimonios" class="testimonios">
+
+                <div class="titulo-seccion">
+                    <p>EXPERIENCIAS MADERA NOBLE</p>
+                    <h2>La confianza se construye con calidad</h2>
+                    <span>
+                        Queremos que cada proyecto sea una experiencia especial.
+                    </span>
+                </div>
+
+                <div class="contenedor-testimonios">
+
+                    <article class="tarjeta-testimonio">
+                        <div class="estrellas">★★★★★</div>
+
+                        <p class="comentario">
+                            "Aquí aparecerá la opinión de un cliente
+                            sobre la calidad y el diseño de su mueble."
+                        </p>
+
+                        <div class="cliente">
+                            <div class="inicial-cliente">C</div>
+                            <div>
+                                <h3>Cliente de ejemplo</h3>
+                                <span>Opinión pendiente de verificar</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-testimonio">
+                        <div class="estrellas">★★★★★</div>
+
+                        <p class="comentario">
+                            "Aquí compartiremos la experiencia de otro
+                            cliente con nuestro trabajo personalizado."
+                        </p>
+
+                        <div class="cliente">
+                            <div class="inicial-cliente">M</div>
+                            <div>
+                                <h3>Cliente de ejemplo</h3>
+                                <span>Opinión pendiente de verificar</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-testimonio">
+                        <div class="estrellas">★★★★★</div>
+
+                        <p class="comentario">
+                            "Este espacio estará dedicado a las opiniones
+                            reales de quienes confían en Madera Noble."
+                        </p>
+
+                        <div class="cliente">
+                            <div class="inicial-cliente">A</div>
+                            <div>
+                                <h3>Cliente de ejemplo</h3>
+                                <span>Opinión pendiente de verificar</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- SECCIÓN CONTACTO -->
+            <section id="contacto" class="contacto">
+
+                <div class="titulo-contacto">
+                    <p>HABLEMOS DE TU PROYECTO</p>
+                    <h2>Hagamos realidad tus ideas</h2>
+                    <span>
+                        Estamos listos para crear algo único para ti.
+                    </span>
+                </div>
+
+                <div class="contenido-contacto">
+
+                    <!-- INFORMACIÓN DE CONTACTO -->
+                    <div class="info-contacto">
+
+                        <h3>Contáctanos</h3>
+
+                        <p>
+                            Cuéntanos qué mueble necesitas y
+                            trabajaremos contigo en el diseño.
+                        </p>
+
+                        <a
+                            href="https://wa.me/51968408577"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="boton">
+                            Hablar por WhatsApp
+                        </a>
+
+                    </div>
+
+                    <!-- FORMULARIO DE CONTACTO -->
+                    <form
+                        class="formulario-contacto"
+                        id="formulario"
+                        autocomplete="on">
+
+                        <label for="nombre">Nombre completo</label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Tu nombre"
+                            autocomplete="name"
+                            required>
+
+                        <label for="correo">Correo electrónico</label>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="Tu correo electrónico"
+                            autocomplete="email"
+                            required>
+
+                        <label for="mensaje">
+                            Descripción del proyecto
+                        </label>
+
+                        <textarea
+                            id="mensaje"
+                            name="mensaje"
+                            placeholder="Cuéntanos qué mueble necesitas"
+                            rows="5"
+                            required></textarea>
+
+                        <button type="submit">
+                            Enviar mensaje por WhatsApp
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+        <a
+            href="https://wa.me/51968408577"
+            class="whatsapp-flotante"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contactar por WhatsApp">
+            ☎
+        </a>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer">
+
+            <h2>MADERA NOBLE</h2>
+
+            <p>
+                El arte de transformar la madera en elegancia.
+            </p>
+
+            <p>
+                © 2026 Madera Noble. Todos los derechos reservados.
+            </p>
+
+        </footer>
+
+        <!-- JAVASCRIPT -->
+        
+    <script src="script.js"></script>
+    </body>
+    </html>

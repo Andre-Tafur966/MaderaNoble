@@ -1,0 +1,1228 @@
+
+/* =========================================
+   MADERA NOBLE - DISEÑO PRINCIPAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FFFCF7;
+    color: #38291F;
+    line-height: 1.6;
+}
+
+/* =========================================
+   ENCABEZADO Y LOGOTIPO
+========================================= */
+
+.encabezado {
+    background: #38291F;
+    color: #FFFFFF;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: relative;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo h1 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    color: #D8C5B2;
+    font-size: 12px;
+}
+
+.logo > span {
+    color: #C69A6B;
+    font-size: 12px;
+}
+
+.logo-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo-text strong {
+    color: #C69A6B;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    letter-spacing: 3px;
+}
+
+.logo-text span {
+    color: #FFFCF7;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    letter-spacing: 6px;
+}
+
+.logo-text small {
+    color: #C6A98D;
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+/* NAVEGACIÓN */
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.navegacion a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navegacion a:hover {
+    color: #C69A6B;
+}
+
+.navegacion .logo {
+    gap: 8px;
+}
+
+/* BOTÓN DEL MENÚ */
+
+.menu-toggle {
+    display : none;
+    color: #C69A6B;
+    font-size: 28px;
+    background: transparent;
+    border: 1px solid #C69A6B;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    margin-left: auto;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 27px;
+    height: 2px;
+    background: #C69A6B;
+    margin: 6px 0;
+    transition: 0.3s;
+}
+
+/* =========================================
+   SECCIÓN INICIO
+========================================= */
+
+.inicio {
+    min-height: 520px;
+    padding: 65px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.contenido-inicio h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.etiqueta {
+    color: #98704B;
+    letter-spacing: 3px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.contenido-inicio > p:not(.etiqueta) {
+    color: #6D6258;
+    margin-bottom: 25px;
+}
+
+.imagen-inicio img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    transition: transform 0.4s;
+}
+
+.imagen-inicio img:hover {
+    transform: scale(1.02);
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.boton,
+.formulario-contacto button {
+    display: inline-block;
+    background: #70452F;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.boton:hover,
+.formulario-contacto button:hover {
+    background: #38291F;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   TÍTULOS DE SECCIONES
+========================================= */
+
+.titulo-seccion,
+.titulo-contacto {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.titulo-seccion p,
+.titulo-contacto p {
+    color: #98704B;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.titulo-seccion h2,
+.titulo-contacto h2 {
+    color: #38291F;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+/* =========================================
+   SECCIÓN SERVICIOS
+========================================= */
+
+.servicios {
+    background: #F5EFE6;
+    padding: 70px 8%;
+}
+
+.contenedor-servicios {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.tarjeta {
+    background: #FFFCF7;
+    padding: 30px 22px;
+    border-radius: 10px;
+    border: 1px solid #E4D6C8;
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.09);
+}
+
+.tarjeta h3 {
+    color: #70452F;
+    margin-bottom: 12px;
+    font-family: Georgia, serif;
+}
+
+.tarjeta p {
+    color: #6D6258;
+}
+
+/* =========================================
+   SECCIÓN GALERÍA
+========================================= */
+
+.galeria {
+    padding: 70px 8%;
+}
+
+.contenedor-galeria {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.imagen-galeria {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #F5EFE6;
+    transition: 0.3s;
+}
+
+.imagen-galeria:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.imagen-galeria img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.imagen-galeria:hover img {
+    transform: scale(1.06);
+}
+
+.imagen-galeria h3 {
+    padding: 12px;
+    text-align: center;
+    color: #70452F;
+    font-family: Georgia, serif;
+}
+
+/* =========================================
+   CATÁLOGO DE PRODUCTOS
+========================================= */
+
+.catalogo {
+    background: #FFFCF7;
+    padding: 70px 8%;
+}
+
+.catalogo .titulo-seccion span {
+    color: #6D6258;
+}
+
+.contenedor-productos {
+    max-width: 1100px;
+    margin: 35px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.producto {
+    background: #F5EFE6;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.producto img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.contenido-producto {
+    padding: 25px;
+}
+
+.contenido-producto h3 {
+    color: #70452F;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.contenido-producto p {
+    color: #6D6258;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   COTIZADOR PERSONALIZADO
+========================================= */
+
+.cotizador {
+    background: #FFFCF7;
+    padding: 75px 8%;
+}
+
+.formulario-cotizador {
+    max-width: 750px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: #F5EFE6;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.campo label {
+    color: #70452F;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D8C5B2;
+    border-radius: 6px;
+    background: #FFFCF7;
+    color: #38291F;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #98704B;
+    box-shadow: 0 0 0 2px rgba(152, 112, 75, 0.12);
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.medidas-cotizador {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.formulario-cotizador button {
+    width: 100%;
+    padding: 15px;
+    background: #70452F;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.formulario-cotizador button:hover {
+    background: #38291F;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   SECCIÓN NOSOTROS
+========================================= */
+
+.nosotros {
+    background: #FFFCF7;
+    padding: 80px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.nosotros-imagen img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.nosotros-contenido h2 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    line-height: 1.3;
+    color: #38291F;
+    margin: 15px 0;
+}
+
+.nosotros-contenido p:not(.etiqueta) {
+    color: #6D6258;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.fundador {
+    border-left: 3px solid #98704B;
+    padding-left: 15px;
+    margin: 25px 0;
+}
+
+.fundador h3 {
+    color: #70452F;
+    font-family: Georgia, serif;
+}
+
+.fundador span {
+    color: #98704B;
+    font-size: 13px;
+}
+
+/* =========================================
+   SECCIÓN FILOSOFÍA
+========================================= */
+
+.filosofia {
+    background: #F5EFE6;
+    padding: 75px 8%;
+}
+
+.contenedor-filosofia {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.filosofia-card {
+    background: #FFFCF7;
+    padding: 30px 22px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.filosofia-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+.icono-filosofia {
+    font-size: 35px;
+    color: #98704B;
+    margin-bottom: 15px;
+}
+
+.filosofia-card h3 {
+    color: #70452F;
+    font-family: Georgia, serif;
+    margin-bottom: 12px;
+}
+
+.filosofia-card p {
+    color: #6D6258;
+    line-height: 1.7;
+}
+
+/* =========================================
+   SECCIÓN TESTIMONIOS
+========================================= */
+
+.testimonios {
+    background: #38291F;
+    padding: 85px 8%;
+}
+
+.testimonios .titulo-seccion p {
+    color: #C69A6B;
+}
+
+.testimonios .titulo-seccion h2 {
+    color: #FFFCF7;
+}
+
+.testimonios .titulo-seccion span {
+    color: #D8C5B2;
+}
+
+.contenedor-testimonios {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.tarjeta-testimonio {
+    background: #FFFCF7;
+    padding: 30px 25px;
+    border-radius: 10px;
+    border: 1px solid #C69A6B;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-testimonio:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.estrellas {
+    color: #B58A50;
+    font-size: 20px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.comentario {
+    color: #6D6258;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    min-height: 115px;
+}
+
+.cliente {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-top: 1px solid #E4D6C8;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.inicial-cliente {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #70452F;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.cliente h3 {
+    color: #38291F;
+    font-size: 14px;
+}
+
+.cliente span {
+    color: #98704B;
+    font-size: 11px;
+}
+
+/* =========================================
+   SECCIÓN CONTACTO
+========================================= */
+
+.contacto {
+    background: #F5EFE6;
+    padding: 65px 8%;
+}
+
+.titulo-contacto span {
+    color: #6D6258;
+}
+
+.contenido-contacto {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.info-contacto,
+.formulario-contacto {
+    background: #FFFCF7;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.info-contacto h3 {
+    color: #70452F;
+    margin-bottom: 15px;
+}
+
+.info-contacto p {
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: #6D6258;
+}
+
+.formulario-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario-contacto label {
+    color: #70452F;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D8C5B2;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: #FFFCF7;
+    color: #38291F;
+}
+
+.formulario-contacto textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.formulario-contacto button {
+    width: 100%;
+}
+
+/* =========================================
+   BOTÓN FLOTANTE WHATSAPP
+========================================= */
+
+.whatsapp-flotante {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 27px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.whatsapp-flotante:hover {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.footer {
+    background: #38291F;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.footer h2 {
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: #D8C5B2;
+    font-size: 13px;
+    margin: 5px;
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contenido-inicio,
+.imagen-inicio,
+.tarjeta,
+.imagen-galeria {
+    animation: aparecer 0.8s ease both;
+}
+
+.animar-entrada {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animar-entrada.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   EFECTOS DE ACCESIBILIDAD
+========================================= */
+
+.navegacion a:focus-visible,
+.boton:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #C69A6B;
+    outline-offset: 3px;
+}
+
+.catalogo,
+.cotizador,
+.nosotros,
+.filosofia,
+.testimonios,
+.contacto {
+    scroll-margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .animar-entrada {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================================
+   RESPONSIVE: TABLETS Y CELULARES
+========================================= */
+
+@media (max-width: 900px) {
+
+    .encabezado {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .navegacion {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #38291F;
+        padding: 20px;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        z-index: 1000;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .navegacion.activo {
+        display: flex;
+    }
+
+    .inicio {
+        grid-template-columns: 1fr;
+        padding: 45px 6%;
+    }
+
+    .contenido-inicio h2 {
+        font-size: 34px;
+    }
+
+    .imagen-inicio img {
+        height: 280px;
+    }
+
+    .contenedor-servicios {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor-galeria {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .contenido-contacto {
+        grid-template-columns: 1fr;
+    }
+
+    .nosotros {
+        grid-template-columns: 1fr;
+        padding: 50px 6%;
+        gap: 30px;
+    }
+
+    .nosotros-imagen img {
+        height: 300px;
+    }
+
+    .nosotros-contenido h2 {
+        font-size: 30px;
+    }
+
+    .contenedor-productos {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .contenedor-filosofia {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .contenedor-testimonios {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .titulo-seccion h2,
+    .titulo-contacto h2 {
+        font-size: 27px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE: TABLETS
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1000px) {
+
+    .contenedor-productos,
+    .contenedor-testimonios {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contenedor-filosofia {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE: CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .encabezado {
+        padding: 15px 5%;
+    }
+
+    .logo-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo-text strong {
+        font-size: 19px;
+    }
+
+    .logo-text span {
+        font-size: 16px;
+    }
+
+    .inicio,
+    .servicios,
+    .galeria,
+    .catalogo,
+    .cotizador,
+    .contacto,
+    .filosofia,
+    .testimonios {
+        padding: 50px 6%;
+    }
+
+    .contenido-inicio h2 {
+        font-size: 29px;
+    }
+
+    .titulo-seccion h2,
+    .titulo-contacto h2 {
+        font-size: 24px;
+    }
+
+    .imagen-inicio img {
+        height: 230px;
+    }
+
+    .producto img {
+        height: 210px;
+    }
+
+    .formulario-cotizador {
+        padding: 22px;
+    }
+
+    .medidas-cotizador {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .nosotros-imagen img {
+        height: 240px;
+    }
+
+    .nosotros-contenido h2 {
+        font-size: 26px;
+    }
+
+    .whatsapp-flotante {
+        width: 52px;
+        height: 52px;
+        right: 15px;
+        bottom: 15px;
+    }
+/* =========================================
+   MENÚ RESPONSIVE - MADERA NOBLE
+========================================= */
+
+/* BOTÓN DEL MENÚ */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 27px;
+    height: 2px;
+    background: #C69A6B;
+    margin: 6px 0;
+    transition: 0.3s;
+}
+
+/* NAVEGACIÓN EN COMPUTADOR */
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* NAVEGACIÓN EN CELULAR */
+@media (max-width: 900px) {
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .navegacion {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #38291F;
+        padding: 20px;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        z-index: 1000;
+    }
+
+    .navegacion.activo {
+        display: flex;
+    }
+}
+/* =========================================
+   EFECTOS ELEGANTES - MADERA NOBLE
+========================================= */
+
+.tarjeta,
+.producto,
+.filosofia-card,
+.tarjeta-testimonio {
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.tarjeta:hover,
+.producto:hover,
+.filosofia-card:hover,
+.tarjeta-testimonio:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(56, 41, 31, 0.15);
+}
+
+.boton,
+.formulario-cotizador button,
+.formulario-contacto button {
+    transition: all 0.3s ease;
+}
+
+.boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(56, 41, 31, 0.2);
+}
+
+/* Imágenes */
+.imagen-galeria img,
+.producto img {
+    transition: transform 0.45s ease;
+}
+
+.imagen-galeria:hover img,
+.producto:hover img {
+    transform: scale(1.04);
+}
+
+/* Celulares: evitar efectos de movimiento */
+@media (max-width: 600px) {
+    .tarjeta:hover,
+    .producto:hover,
+    .filosofia-card:hover,
+    .tarjeta-testimonio:hover {
+        transform: none;
+    }
+}
+/* =========================================
+   CATÁLOGO PREMIUM - MADERA NOBLE
+========================================= */
+
+.catalogo {
+    background: #FFFCF7;
+    padding: 80px 8%;
+}
+
+.contenedor-productos {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.producto {
+    background: #F5EFE6;
+    border: 1px solid #E4D6C8;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 18px rgba(56, 41, 31, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.producto:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(56, 41, 31, 0.15);
+}
+
+.producto img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.contenido-producto {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.contenido-producto h3 {
+    color: #70452F;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.contenido-producto p {
+    color: #6D6258;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    flex: 1;
+}
+
+.contenido-producto .boton {
+    text-align: center;
+    align-self: flex-start;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .contenedor-productos {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .producto img {
+        height: 210px;
+    }
+
+    .contenido-producto {
+        padding: 20px;
+    }
+
+    .contenido-producto h3 {
+        font-size: 21px;
+    }
+
+    .contenido-producto .boton {
+        width: 100%;
+        text-align: center;
+    }
+}
+}
