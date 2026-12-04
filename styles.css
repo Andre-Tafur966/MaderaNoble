@@ -24,14 +24,14 @@ body {
 .encabezado {
     background: #38291F;
     color: #FFFFFF;
-    padding: 20px 8%;
+    padding: 10px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 10px;
     position: relative;
-    z-index: 1000;
+    z-index: 900;
 }
 
 .logo {
@@ -1026,6 +1026,7 @@ textarea:focus-visible {
         right: 15px;
         bottom: 15px;
     }
+}
 /* =========================================
    MENÚ RESPONSIVE - MADERA NOBLE
 ========================================= */
@@ -1225,4 +1226,131 @@ textarea:focus-visible {
         text-align: center;
     }
 }
+/* FORMULARIO DE OPINIONES */
+.formulario-opiniones {
+    max-width: 700px;
+    margin: 50px auto 0;
+    padding: 35px;
+    background: #FFFCF7;
+    border: 1px solid #D8C5B2;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(56, 41, 31, 0.08);
+}
+
+.formulario-opiniones h3 {
+    color: #38291F;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.formulario-opiniones p {
+    color: #70452F;
+    margin-bottom: 25px;
+}
+
+.formulario-opiniones .campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.formulario-opiniones label {
+    color: #38291F;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.formulario-opiniones input,
+.formulario-opiniones textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D8C5B2;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.formulario-opiniones input:focus,
+.formulario-opiniones textarea:focus {
+    border-color: #C69A6B;
+}
+
+.formulario-opiniones button {
+    background: #38291F;
+    color: #FFFCF7;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.formulario-opiniones button:hover {
+    background: #70452F;
+}
+/* =========================================
+   CALIFICACIÓN CON ESTRELLAS
+========================================= */
+
+.calificacion-estrellas {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    margin: 15px 0;
+}
+
+.calificacion-estrellas input {
+    display: none;
+}
+
+.calificacion-estrellas label {
+    font-size: 32px;
+    color: #D8C5B2;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.calificacion-estrellas label:hover,
+.calificacion-estrellas label:hover ~ label {
+    color: #C69A6B;
+}
+
+.calificacion-estrellas input:checked ~ label {
+    color: #C69A6B;
+}
+/* =========================================
+   ESTRELLAS DE CALIFICACIÓN
+========================================= */
+
+.calificacion-estrellas {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.calificacion-estrellas input {
+    display: none !important;
+}
+
+.calificacion-estrellas label {
+    display: inline-block !important;
+    font-size: 35px !important;
+    color: #D8C5B2 !important;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    margin: 0;
+}
+
+.calificacion-estrellas label:hover,
+.calificacion-estrellas label:hover ~ label,
+.calificacion-estrellas input:checked ~ label {
+    color: #C69A6B !important;
 }

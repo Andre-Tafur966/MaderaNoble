@@ -12,14 +12,14 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Cerrar el menú
+    // CERRAR MENÚ
     function cerrarMenu() {
         navegacion.classList.remove("activo");
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Abrir menú");
     }
 
-    // Abrir y cerrar el menú
+    // ABRIR Y CERRAR MENÚ
     function alternarMenu() {
         const abierto = navegacion.classList.toggle("activo");
 
@@ -30,14 +30,15 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
+    // CLIC EN EL BOTÓN
     menuToggle.addEventListener("click", alternarMenu);
 
-    // Cerrar al seleccionar una opción
+    // CERRAR AL SELECCIONAR UNA OPCIÓN
     navegacion.querySelectorAll("a").forEach(function (enlace) {
         enlace.addEventListener("click", cerrarMenu);
     });
 
-    // Cerrar al hacer clic fuera
+    // CERRAR AL HACER CLIC FUERA
     document.addEventListener("click", function (evento) {
         if (
             !navegacion.contains(evento.target) &&
@@ -47,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Cerrar con Escape
+    // CERRAR CON ESCAPE
     document.addEventListener("keydown", function (evento) {
         if (evento.key === "Escape") {
             cerrarMenu();
@@ -55,7 +56,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     cerrarMenu();
-
 
 });
 document.addEventListener("DOMContentLoaded", function () {
