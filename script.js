@@ -7,10 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const menuToggle = document.getElementById("menuToggle");
     const navegacion = document.getElementById("navegacion");
 
-    if (!menuToggle || !navegacion) {
-        console.error("No se encontró el botón o la navegación.");
-        return;
-    }
+    if (!menuToggle || !navegacion) return;
 
     // CERRAR MENÚ
     function cerrarMenu() {
@@ -31,7 +28,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // CLIC EN EL BOTÓN
-    menuToggle.addEventListener("click", alternarMenu);
+    menuToggle.addEventListener("click", function (evento) {
+        evento.stopPropagation();
+        alternarMenu();
+    });
 
     // CERRAR AL SELECCIONAR UNA OPCIÓN
     navegacion.querySelectorAll("a").forEach(function (enlace) {
@@ -58,21 +58,3 @@ document.addEventListener("DOMContentLoaded", function () {
     cerrarMenu();
 
 });
-document.addEventListener("DOMContentLoaded", function () {
-
-    const menuToggle = document.getElementById("menuToggle");
-    const navegacion = document.getElementById("navegacion");
-
-    menuToggle.addEventListener("click", function () {
-        navegacion.classList.toggle("activo");
-    });
-
-    const enlaces = navegacion.querySelectorAll("a");
-
-    enlaces.forEach(function (enlace) {
-        enlace.addEventListener("click", function () {
-            navegacion.classList.remove("activo");
-        });
-    });
-
-})
