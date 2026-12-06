@@ -58,3 +58,115 @@ document.addEventListener("DOMContentLoaded", function () {
     cerrarMenu();
 
 });
+
+
+// =====================================
+// MADERA NOBLE - OPINIONES (SUPABASE)
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Si la librería de Supabase no cargó, no hacemos nada
+    if (typeof supabase === "undefined") {
+        console.error("No se cargó la librería de Supabase.");
+        return;
+    }
+
+    // PEGA AQUÍ TUS DATOS (Configuración > Claves de API)
+    const SUPABASE_URL = "https://sftgmlzulmpwqelmwivf.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_KK-535oInxZZbbVRRl92kg_I_QXKlpv";
+
+    const clienteDB = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const contenedor = document.querySelector(".contenedor-testimonios");
+    const formulario = document.getElementById("formularioOpiniones");
+
+    // MOSTRAR OPINIONES
+    async function cargarOpiniones() {
+        if (!contenedor) return;
+
+        const { data, error } = await clienteDB
+            .from("opiniones")
+            .select("*")
+            .order("creado_at", { ascending: false });
+
+        if (error) {
+            console.error("Error al cargar opiniones:", error);
+            return;
+        }
+
+        // Si aún no hay opiniones, se quedan las tarjetas de ejemplo
+        if (!data || data.length === 0) return;
+
+        contenedor.innerHTML = "";
+
+        data.forEach(function (opinion) {
+            const nombre = opinion.nombre || "Cliente";
+            const nota = Math.min(Math.max(opinion.calificacion || 5, 1), 5);
+
+            const tarjeta = document.createElement("article");
+            tarjeta.className = "tarjeta-testimonio";
+
+            const estrellas = document.createElement("div");
+            estrellas.className = "estrellas";
+            estrellas.textContent = "★".repeat(nota) + "☆".repeat(5 - nota);
+
+            const comentario = document.createElement("p");
+            comentario.className = "comentario";
+            comentario.textContent = "\"" + (opinion.comentario || "") + "\"";
+
+            const cliente = document.createElement("div");
+            cliente.className = "cliente";
+
+            const inicial = document.createElement("div");
+            inicial.className = "inicial-cliente";
+            inicial.textContent = nombre.charAt(0).toUpperCase();
+
+            const info = document.createElement("div");
+            const titulo = document.createElement("h3");
+            titulo.textContent = nombre;
+            info.appendChild(titulo);
+
+            cliente.append(inicial, info);
+            tarjeta.append(estrellas, comentario, cliente);
+            contenedor.appendChild(tarjeta);
+        });
+    }
+
+    // ENVIAR OPINIÓN
+    if (formulario) {
+        formulario.addEventListener("submit", async function (evento) {
+            evento.preventDefault();
+
+            const boton = formulario.querySelector("button[type='submit']");
+            const seleccionada = formulario.querySelector(
+                "input[name='calificacion']:checked"
+            );
+
+            if (!seleccionada) return;
+
+            boton.disabled = true;
+
+            const { error } = await clienteDB.from("opiniones").insert({
+                nombre: document.getElementById("nombreOpinion").value,
+                comentario: document.getElementById("comentarioOpinion").value,
+                calificacion: Number(seleccionada.value)
+            });
+
+            boton.disabled = false;
+
+            if (error) {
+                console.error("Error al enviar opinión:", error);
+                alert("No se pudo enviar tu opinión. Intenta de nuevo.");
+                return;
+            }
+
+            formulario.reset();
+            alert("¡Gracias por tu opinión!");
+            cargarOpiniones();
+        });
+    }
+
+    cargarOpiniones();
+
+});
