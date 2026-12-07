@@ -1,4 +1,3 @@
-
 /* =========================================
    MADERA NOBLE - DISEÑO PRINCIPAL
 ========================================= */
@@ -1291,66 +1290,70 @@ textarea:focus-visible {
 .formulario-opiniones button:hover {
     background: #70452F;
 }
+
 /* =========================================
    CALIFICACIÓN CON ESTRELLAS
 ========================================= */
 
 .calificacion-estrellas {
+    position: relative;
     display: flex;
     flex-direction: row-reverse;
     justify-content: flex-end;
     align-items: center;
-    gap: 6px;
-    margin: 15px 0;
-}
-
-.calificacion-estrellas input {
-    display: none;
-}
-
-.calificacion-estrellas label {
-    font-size: 32px;
-    color: #D8C5B2;
-    cursor: pointer;
-    transition: color 0.2s ease;
-}
-
-.calificacion-estrellas label:hover,
-.calificacion-estrellas label:hover ~ label {
-    color: #C69A6B;
-}
-
-.calificacion-estrellas input:checked ~ label {
-    color: #C69A6B;
-}
-/* =========================================
-   ESTRELLAS DE CALIFICACIÓN
-========================================= */
-
-.calificacion-estrellas {
-    display: flex !important;
-    flex-direction: row-reverse !important;
-    justify-content: flex-end !important;
-    align-items: center !important;
     gap: 8px;
     margin: 15px 0;
 }
 
+/* Los radios se ocultan a la vista, pero siguen existiendo para el
+   teclado y para el aviso "elige una opción" del navegador */
 .calificacion-estrellas input {
-    display: none !important;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
 }
 
-.calificacion-estrellas label {
-    display: inline-block !important;
-    font-size: 35px !important;
-    color: #D8C5B2 !important;
-    cursor: pointer;
-    transition: color 0.2s ease;
+.formulario-opiniones .calificacion-estrellas label {
+    display: inline-block;
     margin: 0;
+    font-size: 35px;
+    line-height: 1;
+    color: #D8C5B2;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.calificacion-estrellas label:hover,
-.calificacion-estrellas label:hover ~ label,
-.calificacion-estrellas input:checked ~ label {
-    color: #C69A6B !important;
+.formulario-opiniones .calificacion-estrellas label:hover,
+.formulario-opiniones .calificacion-estrellas label:hover ~ label,
+.formulario-opiniones .calificacion-estrellas input:checked ~ label {
+    color: #C69A6B;
+}
+
+.formulario-opiniones .calificacion-estrellas label:active {
+    transform: scale(0.9);
+}
+
+/* Anillo de enfoque cuando se navega con teclado */
+.calificacion-estrellas input:focus-visible + label {
+    outline: 3px solid #C69A6B;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   MENSAJE CUANDO AÚN NO HAY OPINIONES
+========================================= */
+
+.sin-opiniones {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #D8C5B2;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    padding: 30px 0;
 }

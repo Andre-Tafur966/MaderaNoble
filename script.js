@@ -170,3 +170,75 @@ document.addEventListener("DOMContentLoaded", function () {
     cargarOpiniones();
 
 });
+
+
+// =====================================
+// MADERA NOBLE - FORMULARIOS A WHATSAPP
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const NUMERO_WHATSAPP = "51968408577";
+
+    // Lee un campo y le quita espacios al inicio y al final
+    function leer(id) {
+        const campo = document.getElementById(id);
+        return campo ? campo.value.trim() : "";
+    }
+
+    // Abre WhatsApp con el mensaje ya escrito
+    function enviarAWhatsApp(mensaje) {
+        const url = "https://wa.me/" + NUMERO_WHATSAPP +
+            "?text=" + encodeURIComponent(mensaje);
+
+        const ventana = window.open(url, "_blank");
+
+        if (ventana) {
+            ventana.opener = null;
+        } else {
+            // Si el navegador bloquea la ventana nueva, abrimos en la misma
+            window.location.href = url;
+        }
+    }
+
+    // COTIZADOR PERSONALIZADO
+    const formularioCotizador = document.getElementById("formularioCotizador");
+
+    if (formularioCotizador) {
+        formularioCotizador.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            const mensaje =
+                "*Nueva cotización - Madera Noble*\n\n" +
+                "Nombre: " + leer("nombreCliente") + "\n" +
+                "Mueble: " + leer("tipoMueble") + "\n" +
+                "Medidas (ancho x alto x profundidad): " +
+                leer("ancho") + " x " + leer("alto") + " x " +
+                leer("profundidad") + " cm\n" +
+                "Acabado: " + leer("material") + "\n\n" +
+                "Detalles del proyecto:\n" + leer("detalles");
+
+            enviarAWhatsApp(mensaje);
+            formularioCotizador.reset();
+        });
+    }
+
+    // FORMULARIO DE CONTACTO
+    const formularioContacto = document.getElementById("formulario");
+
+    if (formularioContacto) {
+        formularioContacto.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            const mensaje =
+                "*Nuevo mensaje - Madera Noble*\n\n" +
+                "Nombre: " + leer("nombre") + "\n" +
+                "Correo: " + leer("correo") + "\n\n" +
+                "Mensaje:\n" + leer("mensaje");
+
+            enviarAWhatsApp(mensaje);
+            formularioContacto.reset();
+        });
+    }
+
+});
