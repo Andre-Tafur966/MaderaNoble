@@ -87,9 +87,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const { data, error } = await clienteDB
             .from("opiniones")
-            .select("nombre, comentario, calificacion, creado_at")
+            .select("nombre, comentario, calificacion, created_at")
             .eq("aprobado", true)
-            .order("creado_at", { ascending: false });
+            .order("created_at", { ascending: false });
 
         if (error) {
             console.error("Error al cargar opiniones:", error);
