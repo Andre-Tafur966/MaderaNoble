@@ -1357,3 +1357,156 @@ textarea:focus-visible {
     line-height: 1.7;
     padding: 30px 0;
 }
+
+
+/* =========================================
+   MOVIMIENTO (PASO 5)
+   Va al final para ajustar lo anterior
+========================================= */
+
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* PORTADA: entra suave al cargar la página */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.contenido-inicio,
+.imagen-inicio {
+    animation: aparecer 0.6s var(--ease-out) backwards;
+}
+
+.imagen-inicio {
+    animation-delay: 0.1s;
+}
+
+/* El resto se anima al hacer scroll (lo activa script.js) */
+.tarjeta,
+.imagen-galeria {
+    animation: none;
+}
+
+/* Estado inicial: escondido y sin transición (así no parpadea al cargar) */
+.animar-entrada {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: none;
+}
+
+/* Al llegar a la vista: aparece suave, uno tras otro */
+.animar-entrada.visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s var(--ease-out),
+                transform 0.6s var(--ease-out);
+    transition-delay: var(--retraso, 0ms);
+}
+
+/* BOTONES: respuesta rápida y se hunden al presionar */
+.boton,
+.formulario-cotizador button,
+.formulario-contacto button,
+.formulario-opiniones button {
+    transition: background-color 0.2s ease,
+                transform 0.16s var(--ease-out),
+                box-shadow 0.2s ease;
+}
+
+.boton:active,
+.formulario-cotizador button:active,
+.formulario-contacto button:active,
+.formulario-opiniones button:active {
+    transform: scale(0.97);
+}
+
+.whatsapp-flotante {
+    transition: transform 0.2s var(--ease-out);
+}
+
+.whatsapp-flotante:active {
+    transform: scale(0.94);
+}
+
+/* IMÁGENES: zoom suave */
+.imagen-galeria img,
+.producto img {
+    transition: transform 0.4s var(--ease-out);
+}
+
+/* MOUSE: elevaciones más sutiles */
+@media (hover: hover) and (pointer: fine) {
+    .tarjeta:hover,
+    .producto:hover,
+    .filosofia-card:hover,
+    .tarjeta-testimonio:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(56, 41, 31, 0.12);
+    }
+
+    .imagen-galeria:hover {
+        transform: translateY(-3px);
+    }
+
+    .imagen-galeria:hover img,
+    .producto:hover img {
+        transform: scale(1.03);
+    }
+
+    .boton:hover,
+    .formulario-cotizador button:hover,
+    .formulario-contacto button:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* PANTALLAS TÁCTILES: sin efectos "pegados" al tocar */
+@media (hover: none) {
+    .tarjeta:hover,
+    .filosofia-card:hover,
+    .tarjeta-testimonio:hover,
+    .imagen-galeria:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .producto:hover {
+        transform: none;
+        box-shadow: 0 5px 18px rgba(56, 41, 31, 0.08);
+    }
+
+    .imagen-galeria:hover img,
+    .producto:hover img,
+    .whatsapp-flotante:hover {
+        transform: none;
+    }
+
+    .boton:hover,
+    .formulario-cotizador button:hover,
+    .formulario-contacto button:hover {
+        transform: none;
+    }
+}
+
+/* Si la persona prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .animar-entrada {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .contenido-inicio,
+    .imagen-inicio {
+        animation: none;
+    }
+}

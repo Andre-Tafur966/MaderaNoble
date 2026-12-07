@@ -242,3 +242,97 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+
+// =====================================
+// MADERA NOBLE - ANIMACIONES AL HACER SCROLL
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Si la persona prefiere menos movimiento, o el navegador es muy
+    // antiguo, no animamos nada y todo se ve normal
+    const prefiereMenosMovimiento =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefiereMenosMovimiento || !("IntersectionObserver" in window)) {
+        return;
+    }
+
+    // Qué elementos aparecen al llegar a ellos
+    const SELECTOR = [
+        ".titulo-seccion",
+        ".titulo-contacto",
+        ".tarjeta",
+        ".imagen-galeria",
+        ".producto",
+        ".nosotros-imagen",
+        ".nosotros-contenido",
+        ".filosofia-card",
+        ".tarjeta-testimonio",
+        ".formulario-cotizador",
+        ".info-contacto",
+        ".formulario-contacto",
+        ".formulario-opiniones"
+    ].join(", ");
+
+    // Al terminar la animación quitamos las clases, para que el
+    // efecto al pasar el mouse funcione normal
+    function terminar(elemento) {
+        elemento.classList.remove("animar-entrada", "visible");
+        elemento.style.removeProperty("--retraso");
+    }
+
+    const observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+            if (!entrada.isIntersecting) return;
+
+            const elemento = entrada.target;
+            observador.unobserve(elemento);
+            elemento.classList.add("visible");
+
+            const retraso =
+                parseInt(elemento.style.getPropertyValue("--retraso"), 10) || 0;
+
+            setTimeout(function () {
+                terminar(elemento);
+            }, 700 + retraso);
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -6% 0px"
+    });
+
+    // Prepara los elementos: los esconde y los escalona (80 ms entre
+    // hermanos, en grupos de 3)
+    function preparar(elementos) {
+        elementos.forEach(function (elemento) {
+            if (elemento.dataset.animado) return;
+            elemento.dataset.animado = "si";
+
+            const hermanos = Array.from(elemento.parentElement.children)
+                .filter(function (hermano) {
+                    return hermano.matches(SELECTOR);
+                });
+
+            const posicion = hermanos.indexOf(elemento) % 3;
+
+            elemento.style.setProperty("--retraso", posicion * 80 + "ms");
+            elemento.classList.add("animar-entrada");
+            observador.observe(elemento);
+        });
+    }
+
+    preparar(document.querySelectorAll(SELECTOR));
+
+    // Las opiniones llegan después desde Supabase: también las animamos
+    const contenedorOpiniones = document.querySelector(".contenedor-testimonios");
+
+    if (contenedorOpiniones) {
+        new MutationObserver(function () {
+            preparar(contenedorOpiniones.querySelectorAll(".tarjeta-testimonio"));
+        }).observe(contenedorOpiniones, { childList: true });
+    }
+
+});
