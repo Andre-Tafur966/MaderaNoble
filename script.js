@@ -87,7 +87,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const { data, error } = await clienteDB
             .from("opiniones")
-            .select("*")
+            .select("nombre, comentario, calificacion, creado_at")
+            .eq("aprobado", true)
             .order("creado_at", { ascending: false });
 
         if (error) {
@@ -95,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Si aún no hay opiniones, se quedan las tarjetas de ejemplo
+        // Si aún no hay opiniones aprobadas, se queda el mensaje "Aún no hay opiniones"
         if (!data || data.length === 0) return;
 
         contenedor.innerHTML = "";
@@ -148,8 +149,8 @@ document.addEventListener("DOMContentLoaded", function () {
             boton.disabled = true;
 
             const { error } = await clienteDB.from("opiniones").insert({
-                nombre: document.getElementById("nombreOpinion").value,
-                comentario: document.getElementById("comentarioOpinion").value,
+                nombre: document.getElementById("nombreOpinion").value.trim(),
+                comentario: document.getElementById("comentarioOpinion").value.trim(),
                 calificacion: Number(seleccionada.value)
             });
 
@@ -162,8 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             formulario.reset();
-            alert("¡Gracias por tu opinión!");
-            cargarOpiniones();
+            alert("¡Gracias por tu opinión! La publicaremos en cuanto la revisemos.");
         });
     }
 
