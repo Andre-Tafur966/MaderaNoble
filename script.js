@@ -178,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const NUMERO_WHATSAPP = "51968408577";
+    const NUMERO_WHATSAPP = "51929386785"; // Cambia esto por tu número de WhatsApp con código de país
 
     // Lee un campo y le quita espacios al inicio y al final
     function leer(id) {

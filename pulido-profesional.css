@@ -1,0 +1,149 @@
+/* =========================================
+   PULIDO PROFESIONAL - MADERA NOBLE
+   Pegar al FINAL de styles.css.
+   Para revertir, borrar todo este bloque.
+========================================= */
+
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --rapido: 160ms;
+    --medio: 240ms;
+}
+
+/* TEXTO: más nítido y con mejores saltos de línea */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+::selection {
+    background: #C69A6B;
+    color: #38291F;
+}
+
+/* MENÚ: subrayado que crece desde la izquierda (solo con mouse) */
+.navegacion a:not(.logo) {
+    position: relative;
+    padding: 4px 0;
+    transition: color var(--rapido) ease;
+}
+
+.navegacion a:not(.logo)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: #C69A6B;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--medio) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .navegacion a:not(.logo):hover::after {
+        transform: scaleX(1);
+    }
+}
+
+/* MENÚ EN CELULAR: aparece con una entrada corta */
+@keyframes menu-entrar {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .navegacion.activo {
+        animation: menu-entrar 180ms var(--ease-out);
+    }
+}
+
+.menu-toggle {
+    transition: transform var(--rapido) var(--ease-out);
+}
+
+.menu-toggle:active {
+    transform: scale(0.95);
+}
+
+/* BOTONES: sin "transition: all", solo lo que cambia */
+.boton,
+.formulario-cotizador button,
+.formulario-contacto button,
+.formulario-opiniones button {
+    transition: background-color var(--rapido) ease,
+                transform var(--rapido) var(--ease-out),
+                box-shadow var(--medio) ease;
+}
+
+/* TARJETAS: elevación más rápida (antes 350 ms) */
+.tarjeta,
+.producto,
+.filosofia-card,
+.tarjeta-testimonio {
+    transition: transform var(--medio) var(--ease-out),
+                box-shadow var(--medio) ease;
+}
+
+/* IMÁGENES: zoom por debajo de 300 ms y borde sutil que las define */
+.imagen-inicio img,
+.imagen-galeria img,
+.producto img {
+    transition: transform 280ms var(--ease-out);
+}
+
+.imagen-inicio img,
+.imagen-galeria img,
+.producto img,
+.nosotros-imagen img {
+    outline: 1px solid rgba(56, 41, 31, 0.08);
+    outline-offset: -1px;
+}
+
+/* CAMPOS DE FORMULARIO: el foco aparece suave */
+.campo input,
+.campo select,
+.campo textarea,
+.formulario-contacto input,
+.formulario-contacto textarea,
+.formulario-opiniones input,
+.formulario-opiniones textarea {
+    transition: border-color var(--rapido) ease,
+                box-shadow var(--rapido) ease;
+}
+
+/* TÍTULO DE PORTADA: letras un poco más juntas, se ve más fino */
+.contenido-inicio h2 {
+    letter-spacing: -0.01em;
+}
+
+/* Si la persona prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .navegacion.activo {
+        animation: none;
+    }
+
+    .navegacion a:not(.logo)::after,
+    .menu-toggle {
+        transition: none;
+    }
+}
